@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Reinha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Rheina Oktavia Noer Ramadhani</div>
+            <ul>
+                <li><a href="#hero">Beranda</a></li>
+                <li><a href="#about">Tentang Saya</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="animated-text-hero">Halo, Saya Rheina Oktavia Noer Ramadhani</h1>
+            <p class="animated-text-delay-hero">INFORMATION SYSTEM</p>
+        </div>
+        <div class="hero-image">
+            </div>
+    </section>
+
+    <section id="about" class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Tentang Saya</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-image">
+                    <p>Nama saya <strong>Rheina Oktavia Noer Ramadhani</strong>, biasa dipanggil Reinha. Saya mahasiswi yang tengah menempuh pendidikan di Universitas Bahaudin Mudhary (UNIBA) Madura, memilih Program Studi Sistem Informasi di bawah Fakultas Sains dan Teknologi (FST) karena ketertarikannya yang kuat pada integrasi antara teknologi dan proses bisnis. Bersemangat untuk menguasai analisis dan perancangan sistem serta pemrograman, Reinah tidak hanya fokus pada materi perkuliahan seperti basis data dan pemodelan, tetapi juga aktif dalam kegiatan kemahasiswaan dan pengembangan diri di luar kelas, bertekad untuk menjadi System Analyst yang kompeten dan mampu berkontribusi pada digitalisasi dan kemajuan teknologi, khususnya di wilayah Madura, setelah lulus.
+                        <img src="img/profil/rey.jpeg" alt="Tentang Rheina Oktavia N.r">
+    <!-- BAGIAN GALERI -->
+
+    <section id="gallery" class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Galeri Foto</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="./img/karya/1.jpeg" alt="Karya Galeri 1">
+                    <div class="overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="./img/karya/dua.jpeg" alt="Karya Galeri 2">
+                    <div class="overlay"></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="./img/karya/tiga.jpg" alt="Karya Galeri 3">
+                    <div class="overlay"></div>
+                </div>
+            </div>
+             <p class="gallery-note"><i>Berikut adalah dokumentasi foto.</i></p>
+        </div>
+    </section>
+
+    <!-- AKHIR BAGIAN GALERI -->
+
+    <section id="contact" class="animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-content">
+                <div class="contact-info" >
+                    <p>Nomor dan Email:</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:085607241945">089696310376</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:zakiatulamalia2@gmail.com">rheinaoktavia21@gmail.com</a></p>
+                </div>
+                <div class="social-media">
+                    <p>Temukan saya di media sosial:</p>
+                    <a href="https://www.instagram.com/rheionr" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i> @rheionr</a>
+                    <a href="https://www.tiktok.com/@chochomilo21" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i> @chochomilo21"</a>
+                </div>
+            </div>
+
+            <!-- <form action="#" method="POST" class="contact-form">
+                <h3>Kirim Pesan</h3>
+                <input type="text" name="name" placeholder="Nama Anda" required>
+                <input type="email" name="email" placeholder="Email Anda" required>
+                <textarea name="message" placeholder="Pesan Anda" rows="5" required></textarea>
+                <button type="submit" class="cta-button">Kirim</button>
+            </form> -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Rheina Oktavia Noer Ramadhani.</i></p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling untuk link navigasi
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Intersection Observer untuk animasi saat scroll ---
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Tambahkan class 'is-visible' ke section
+                        entry.target.classList.add('is-visible');
+                        
+                        // Animasikan elemen di dalam section tersebut
+                        // Section Title
+                        const sectionTitle = entry.target.querySelector('.section-title');
+                        if (sectionTitle) sectionTitle.classList.add('visible');
+
+                        // About Section
+                        const aboutText = entry.target.querySelector('.about-text');
+                        const aboutImage = entry.target.querySelector('.about-image');
+                        if (aboutText) aboutText.classList.add('visible');
+                        if (aboutImage) aboutImage.classList.add('visible');
+                        
+                        // Portfolio Items
+                        const portfolioItems = entry.target.querySelectorAll('.portfolio-item');
+                        portfolioItems.forEach((item, index) => {
+                            item.style.transitionDelay = `${index * 0.15}s`; // Efek stagger
+                            item.classList.add('visible');
+                        });
+
+                        // Blog Items
+                        const blogItems = entry.target.querySelectorAll('.blog-item');
+                        blogItems.forEach((item, index) => {
+                            item.style.transitionDelay = `${index * 0.15}s`;
+                            item.classList.add('visible');
+                        });
+                        
+                        // Gallery Items
+                        const galleryItems = entry.target.querySelectorAll('.gallery-item');
+                        galleryItems.forEach((item, index) => {
+                            item.style.transitionDelay = `${index * 0.1}s`;
+                            item.classList.add('visible');
+                        });
+                        
+                        // Unobserve setelah animasi pertama agar tidak berulang terus menerus
+                        // observer.unobserve(entry.target); // Aktifkan jika ingin animasi hanya sekali
+                    }
+                    // else { // Opsi: Hapus class jika keluar viewport untuk animasi berulang
+                    //     entry.target.classList.remove('is-visible');
+                    //     // Hapus juga class 'visible' dari child elements jika perlu
+                    // }
+                });
+            }, {
+                threshold: 0.1 // Triggers ketika 10% elemen terlihat
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Untuk teks Hero, kita pastikan class animasinya ada
+            // dan CSS akan menanganinya.
+            // Tidak perlu JS tambahan untuk opacity/transform di sini jika CSS sudah benar.
+        });
+    </script>
+</body>
+</html>
